@@ -2,7 +2,7 @@
 /**
  * Conditional Payment Gateways for WooCommerce - Shortcodes Class
  *
- * @version 2.6.0
+ * @version 2.7.0
  * @since   2.0.0
  *
  * @author WPFactory
@@ -17,7 +17,7 @@ if ( ! class_exists( 'Alg_WC_CPG_Shortcodes' ) ) :
 	/**
 	 * Alg_WC_CPG_Shortcodes class.
 	 *
-	 * @version 2.6.0
+	 * @version 2.7.0
 	 * @since   2.0.0
 	 */
 	class Alg_WC_CPG_Shortcodes {
@@ -74,6 +74,22 @@ if ( ! class_exists( 'Alg_WC_CPG_Shortcodes' ) ) :
 			$do_exclude_taxes     = filter_var( $atts['exclude_taxes'], FILTER_VALIDATE_BOOLEAN );
 			$do_exclude_shipping  = filter_var( $atts['exclude_shipping'], FILTER_VALIDATE_BOOLEAN );
 			$do_exclude_discounts = filter_var( $atts['exclude_discounts'], FILTER_VALIDATE_BOOLEAN );
+
+			// Order total.
+			$order = alg_wc_cpg()->core->get_pay_order();
+			if ( $order ) {
+				$order_total = $order->get_total();
+				if ( $do_exclude_taxes ) {
+					$order_total -= $order->get_total_tax();
+				}
+				if ( $do_exclude_shipping ) {
+					$order_total -= ( (float) $order->get_shipping_total() + ( ! $do_exclude_taxes ? (float) $order->get_shipping_tax() : 0 ) );
+				}
+				if ( $do_exclude_discounts ) {
+					$order_total += ( (float) $order->get_discount_total() + ( ! $do_exclude_taxes ? (float) $order->get_discount_tax() : 0 ) );
+				}
+				return floatval( $order_total );
+			}
 
 			// Cart total.
 			remove_filter( 'woocommerce_available_payment_gateways', array( alg_wc_cpg()->core, 'available_payment_gateways' ), PHP_INT_MAX );

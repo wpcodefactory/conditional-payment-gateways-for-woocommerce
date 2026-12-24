@@ -2,7 +2,7 @@
 /**
  * Conditional Payment Gateways for WooCommerce - Module
  *
- * @version 2.6.0
+ * @version 2.7.0
  * @since   2.0.0
  *
  * @author WPFactory
@@ -17,7 +17,7 @@ if ( ! class_exists( 'Alg_WC_CPG_Module' ) ) :
 	/**
 	 * Alg_WC_CPG_Module class.
 	 *
-	 * @version 2.3.0
+	 * @version 2.7.0
 	 * @since   2.0.0
 	 */
 	abstract class Alg_WC_CPG_Module {
@@ -57,6 +57,76 @@ if ( ! class_exists( 'Alg_WC_CPG_Module' ) ) :
 		abstract public function get_current_value();
 
 		/**
+		 * Refresh current value.
+		 *
+		 * @version 2.7.0
+		 * @since   2.7.0
+		 */
+		public function refresh_current_value() {
+			$this->current_value = null;
+		}
+
+		/**
+		 * Is cart condition, i.e., needs cart (or order) products or total.
+		 *
+		 * @version 2.7.0
+		 * @since   2.7.0
+		 */
+		public function is_cart_condition() {
+			return false;
+		}
+
+		/**
+		 * Is empty value, i.e., there is no rule for the gateway.
+		 *
+		 * @version 2.7.0
+		 * @since   2.7.0
+		 */
+		public function is_empty_value( $value ) {
+			return empty( $value );
+		}
+
+		/**
+		 * Get value warnings, i.e., reasons why the saved value may not work as expected.
+		 *
+		 * @version 2.7.0
+		 * @since   2.7.0
+		 */
+		public function get_value_warnings( $value ) {
+			return array();
+		}
+
+		/**
+		 * Get value for the log.
+		 *
+		 * @version 2.7.0
+		 * @since   2.7.0
+		 */
+		public function get_log_value( $value ) {
+			$labels = ( is_array( $value ) || 'multiselect' === $this->get_settings_field_type() ? $this->get_settings_field_options() : array() );
+			$value  = ( is_array( $value ) ? $value : preg_split( '/\R/', (string) $value ) );
+			$value  = array_filter( array_map( 'trim', array_map( 'strval', $value ) ), 'strlen' );
+			foreach ( $value as &$item ) {
+				$item = ( isset( $labels[ $item ] ) ? wp_strip_all_tags( $labels[ $item ] ) : $item );
+			}
+			return ( ! empty( $value ) ? implode( ', ', $value ) : __( 'nothing', 'conditional-payment-gateways-for-woocommerce' ) );
+		}
+
+		/**
+		 * Get improved matching note.
+		 *
+		 * @version 2.7.0
+		 * @since   2.7.0
+		 */
+		public function get_improved_matching_note() {
+			return sprintf(
+				/* translators: %s: Option title */
+				__( 'You can also enable the "%s" option in the "General" section.', 'conditional-payment-gateways-for-woocommerce' ),
+				__( 'Improved matching', 'conditional-payment-gateways-for-woocommerce' )
+			);
+		}
+
+		/**
 		 * Process.
 		 *
 		 * @version 2.1.0
@@ -64,7 +134,7 @@ if ( ! class_exists( 'Alg_WC_CPG_Module' ) ) :
 		 */
 		public function process( $value ) {
 			$current_value = $this->get_current_value();
-			$value         = ( ! is_array( $value ) ? array_map( 'trim', explode( PHP_EOL, $value ) ) : $value );
+			$value         = ( ! is_array( $value ) ? array_map( 'trim', explode( "\n", $value ) ) : $value );
 			$result        = ( in_array( $current_value, $value ) );
 			if ( alg_wc_cpg()->core->do_debug ) {
 				alg_wc_cpg()->core->add_to_log(

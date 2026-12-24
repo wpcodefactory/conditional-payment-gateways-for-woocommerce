@@ -2,7 +2,7 @@
 /**
  * Conditional Payment Gateways for WooCommerce - Module - Cart Total
  *
- * @version 2.3.0
+ * @version 2.7.0
  * @since   2.0.0
  *
  * @author WPFactory
@@ -15,6 +15,16 @@ defined( 'ABSPATH' ) || exit;
 if ( ! class_exists( 'Alg_WC_CPG_Module_Cart_Total' ) ) :
 
 	class Alg_WC_CPG_Module_Cart_Total extends Alg_WC_CPG_Module {
+
+		/**
+		 * Cart state the current value was calculated for.
+		 *
+		 * @version 2.7.0
+		 * @since   2.7.0
+		 *
+		 * @var string
+		 */
+		public $cart_state;
 
 		/**
 		 * get_id.
@@ -213,8 +223,89 @@ if ( ! class_exists( 'Alg_WC_CPG_Module_Cart_Total' ) ) :
 						'[alg_wc_cpg_cart_total exclude_taxes="yes" exclude_shipping="no" exclude_discounts="no"]'
 					)
 				);
+				$this->cart_state    = $this->get_cart_state();
 			}
 			return $this->current_value;
+		}
+
+		/**
+		 * refresh_current_value.
+		 *
+		 * Calculating the total is slow, so it is done again only if the cart has changed.
+		 *
+		 * @version 2.7.0
+		 * @since   2.7.0
+		 */
+		function refresh_current_value() {
+			if ( isset( $this->current_value ) && $this->cart_state !== $this->get_cart_state() ) {
+				$this->current_value = null;
+			}
+		}
+
+		/**
+		 * get_cart_state.
+		 *
+		 * @version 2.7.0
+		 * @since   2.7.0
+		 */
+		function get_cart_state() {
+			$order = alg_wc_cpg()->core->get_pay_order();
+			if ( $order ) {
+				return 'order-' . $order->get_id();
+			}
+			if ( ! isset( WC()->cart ) ) {
+				return '';
+			}
+			return md5(
+				wp_json_encode(
+					array(
+						WC()->cart->get_cart_hash(),
+						WC()->cart->get_totals(),
+						WC()->cart->get_applied_coupons(),
+						( isset( WC()->session ) ? WC()->session->get( 'chosen_shipping_methods' ) : '' ),
+						( isset( WC()->session ) ? WC()->session->get( 'chosen_payment_method' ) : '' ),
+						( isset( WC()->customer ) ? array( WC()->customer->get_billing(), WC()->customer->get_shipping() ) : '' ),
+						get_woocommerce_currency(),
+						get_current_user_id(),
+					)
+				)
+			);
+		}
+
+		/**
+		 * is_cart_condition.
+		 *
+		 * @version 2.7.0
+		 * @since   2.7.0
+		 */
+		function is_cart_condition() {
+			return true;
+		}
+
+		/**
+		 * get_value_warnings.
+		 *
+		 * @version 2.7.0
+		 * @since   2.7.0
+		 */
+		function get_value_warnings( $value ) {
+			if ( ! is_string( $value ) || '' === trim( $value ) || false !== strpos( $value, '[' ) || is_numeric( trim( $value ) ) ) {
+				return array();
+			}
+			$amount = alg_wc_cpg()->core->get_amount( $value );
+			if ( false === $amount ) {
+				return array( __( 'This is not a number, so it is ignored.', 'conditional-payment-gateways-for-woocommerce' ) );
+			}
+			if ( alg_wc_cpg()->core->is_improved_matching() ) {
+				return array();
+			}
+			return array(
+				sprintf(
+					/* translators: %s: Amount example */
+					__( 'This amount is not read correctly. Use numbers and a dot only, e.g., %s.', 'conditional-payment-gateways-for-woocommerce' ),
+					'<code>1000.50</code>'
+				) . ' ' . $this->get_improved_matching_note(),
+			);
 		}
 
 		/**

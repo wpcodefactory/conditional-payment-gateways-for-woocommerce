@@ -2,7 +2,7 @@
 /**
  * Conditional Payment Gateways for WooCommerce - Module - Country
  *
- * @version 2.6.0
+ * @version 2.7.0
  * @since   2.3.0
  *
  * @author WPFactory
@@ -19,7 +19,7 @@ if ( ! class_exists( 'Alg_WC_CPG_Module_Country' ) ) :
 		/**
 		 * get_id.
 		 *
-		 * @version 2.3.0
+		 * @version 2.7.0
 		 * @since   2.3.0
 		 */
 		function get_id() {
@@ -164,6 +164,20 @@ if ( ! class_exists( 'Alg_WC_CPG_Module_Country' ) ) :
 		}
 
 		/**
+		 * refresh_current_value.
+		 *
+		 * Country by IP does not change in the same request.
+		 *
+		 * @version 2.7.0
+		 * @since   2.7.0
+		 */
+		function refresh_current_value() {
+			if ( 'ip' !== $this->get_option( false, 'source', false, 'ip' ) ) {
+				$this->current_value = null;
+			}
+		}
+
+		/**
 		 * get_current_value.
 		 *
 		 * @version 2.3.0
@@ -172,6 +186,7 @@ if ( ! class_exists( 'Alg_WC_CPG_Module_Country' ) ) :
 		function get_current_value() {
 			if ( ! isset( $this->current_value ) ) {
 				$country_source = $this->get_option( false, 'source', false, 'ip' );
+				$order          = alg_wc_cpg()->core->get_pay_order();
 				switch ( $country_source ) {
 
 					case 'ip':
@@ -184,13 +199,17 @@ if ( ! class_exists( 'Alg_WC_CPG_Module_Country' ) ) :
 						break;
 
 					case 'billing':
-						if ( isset( WC()->customer ) ) {
+						if ( $order ) {
+							$this->current_value = $order->get_billing_country();
+						} elseif ( isset( WC()->customer ) ) {
 							$this->current_value = WC()->customer->get_billing_country();
 						}
 						break;
 
 					case 'shipping':
-						if ( isset( WC()->customer ) ) {
+						if ( $order ) {
+							$this->current_value = ( '' !== $order->get_shipping_country() ? $order->get_shipping_country() : $order->get_billing_country() );
+						} elseif ( isset( WC()->customer ) ) {
 							$this->current_value = WC()->customer->get_shipping_country();
 						}
 						break;

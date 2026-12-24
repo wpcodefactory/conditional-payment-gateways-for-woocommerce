@@ -2,7 +2,7 @@
 /**
  * Conditional Payment Gateways for WooCommerce - Module - Product Title
  *
- * @version 2.6.1
+ * @version 2.7.0
  * @since   2.3.0
  *
  * @author WPFactory
@@ -17,10 +17,20 @@ if ( ! class_exists( 'Alg_WC_CPG_Module_Product_Title' ) ) :
 	/**
 	 * Alg_WC_CPG_Module_Product_Title class.
 	 *
-	 * @version 2.6.1
+	 * @version 2.7.0
 	 * @since   2.3.0
 	 */
 	class Alg_WC_CPG_Module_Product_Title extends Alg_WC_CPG_Module {
+
+		/**
+		 * is_cart_condition.
+		 *
+		 * @version 2.7.0
+		 * @since   2.7.0
+		 */
+		public function is_cart_condition() {
+			return true;
+		}
 
 		/**
 		 * Get ID.
@@ -44,9 +54,17 @@ if ( ! class_exists( 'Alg_WC_CPG_Module_Product_Title' ) ) :
 		 */
 		public function process( $value ) {
 			$current_value = $this->get_current_value();
-			$value         = array_map( 'trim', explode( PHP_EOL, $value ) );
+			$value         = array_map( 'trim', explode( "\n", $value ) );
 			$func          = $this->get_option( false, 'func', false, 'strpos' );
 			$result        = false;
+			if ( alg_wc_cpg()->core->is_improved_matching() ) {
+				$value         = array_filter( array_map( array( $this, 'decode' ), $value ), 'strlen' );
+				$current_value = array_map( array( $this, 'decode' ), $current_value );
+				if ( 'stripos' === $func ) {
+					$value         = array_map( 'wc_strtolower', $value );
+					$current_value = array_map( 'wc_strtolower', $current_value );
+				}
+			}
 			foreach ( $value as $_value ) {
 				foreach ( $current_value as $_current_value ) {
 					if (
@@ -74,6 +92,48 @@ if ( ! class_exists( 'Alg_WC_CPG_Module_Product_Title' ) ) :
 				);
 			}
 			return $result;
+		}
+
+		/**
+		 * Decode, e.g., `&amp;` to `&`.
+		 *
+		 * @version 2.7.0
+		 * @since   2.7.0
+		 *
+		 * @param string $text Text.
+		 *
+		 * @return string
+		 */
+		public function decode( $text ) {
+			return html_entity_decode( (string) $text, ENT_QUOTES, 'UTF-8' );
+		}
+
+		/**
+		 * Get value warnings.
+		 *
+		 * @version 2.7.0
+		 * @since   2.7.0
+		 *
+		 * @param mixed $value Value.
+		 *
+		 * @return array
+		 */
+		public function get_value_warnings( $value ) {
+			$warnings = array();
+			if ( ! is_string( $value ) || '' === trim( $value ) || alg_wc_cpg()->core->is_improved_matching() ) {
+				return $warnings;
+			}
+			if ( in_array( '', array_map( 'trim', explode( "\n", trim( $value ) ) ), true ) ) {
+				$warnings[] = __( 'There is an empty line, and it matches every product. Remove it.', 'conditional-payment-gateways-for-woocommerce' );
+			}
+			if ( false !== strpos( $value, '&' ) ) {
+				$warnings[] = sprintf(
+					/* translators: %s: Ampersand symbol */
+					__( 'Titles with the %s symbol may not be found.', 'conditional-payment-gateways-for-woocommerce' ),
+					'<code>&amp;</code>'
+				) . ' ' . $this->get_improved_matching_note();
+			}
+			return $warnings;
 		}
 
 		/**
@@ -188,18 +248,16 @@ if ( ! class_exists( 'Alg_WC_CPG_Module_Product_Title' ) ) :
 		public function get_current_value() {
 			if ( ! isset( $this->current_value ) ) {
 				$this->current_value = array();
-				if ( isset( WC()->cart ) ) {
-					$data_source = $this->get_option( false, 'source', false, array( 'get_title' ) );
-					foreach ( WC()->cart->get_cart() as $item ) {
-						$product = $item['data'];
-						if ( $product ) {
-							foreach ( $data_source as $source ) {
-								if (
-									in_array( $source, array( 'get_title', 'get_description', 'get_short_description' ), true ) &&
-									is_callable( array( $product, $source ) )
-								) {
-									$this->current_value[] = $product->{$source}();
-								}
+				$data_source = $this->get_option( false, 'source', false, array( 'get_title' ) );
+				foreach ( alg_wc_cpg()->core->get_items() as $item ) {
+					$product = $item['data'];
+					if ( $product ) {
+						foreach ( $data_source as $source ) {
+							if (
+								in_array( $source, array( 'get_title', 'get_description', 'get_short_description' ), true ) &&
+								is_callable( array( $product, $source ) )
+							) {
+								$this->current_value[] = $product->{$source}();
 							}
 						}
 					}

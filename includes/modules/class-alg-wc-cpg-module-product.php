@@ -2,7 +2,7 @@
 /**
  * Conditional Payment Gateways for WooCommerce - Module - Product
  *
- * @version 2.6.0
+ * @version 2.7.0
  * @since   2.4.0
  *
  * @author WPFactory
@@ -19,11 +19,21 @@ if ( ! class_exists( 'Alg_WC_CPG_Module_Product' ) ) :
 		/**
 		 * Constructor.
 		 *
-		 * @version 2.6.0
+		 * @version 2.7.0
 		 * @since   2.4.0
 		 */
 		function __construct() {
 			add_filter( 'alg_wc_cpg_gateway_settings_product', array( $this, 'settings_field' ), 10, 3 );
+		}
+
+		/**
+		 * is_cart_condition.
+		 *
+		 * @version 2.7.0
+		 * @since   2.7.0
+		 */
+		function is_cart_condition() {
+			return true;
 		}
 
 		/**
@@ -191,13 +201,11 @@ if ( ! class_exists( 'Alg_WC_CPG_Module_Product' ) ) :
 		function get_current_value() {
 			if ( ! isset( $this->current_value ) ) {
 				$this->current_value = array();
-				if ( isset( WC()->cart ) ) {
-					foreach ( WC()->cart->get_cart() as $item ) {
-						$this->current_value[] = $item['product_id'];
-						$this->current_value[] = $item['variation_id'];
-					}
-					$this->current_value = array_unique( $this->current_value );
+				foreach ( alg_wc_cpg()->core->get_items() as $item ) {
+					$this->current_value[] = $item['product_id'];
+					$this->current_value[] = $item['variation_id'];
 				}
+				$this->current_value = array_unique( $this->current_value );
 			}
 			return $this->current_value;
 		}

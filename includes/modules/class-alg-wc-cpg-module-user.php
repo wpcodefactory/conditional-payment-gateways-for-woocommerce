@@ -2,7 +2,7 @@
 /**
  * Conditional Payment Gateways for WooCommerce - Module - User
  *
- * @version 2.3.0
+ * @version 2.7.0
  * @since   2.0.0
  *
  * @author WPFactory
@@ -87,6 +87,49 @@ if ( ! class_exists( 'Alg_WC_CPG_Module_User' ) ) :
 					'<code>0</code>'
 				),
 			);
+		}
+
+		/**
+		 * is_empty_value.
+		 *
+		 * @version 2.7.0
+		 * @since   2.7.0
+		 */
+		function is_empty_value( $value ) {
+			return (
+				empty( $value ) &&
+				! ( is_string( $value ) && '0' === trim( $value ) && alg_wc_cpg()->core->is_improved_matching() )
+			);
+		}
+
+		/**
+		 * get_value_warnings.
+		 *
+		 * @version 2.7.0
+		 * @since   2.7.0
+		 */
+		function get_value_warnings( $value ) {
+			if ( ! is_string( $value ) || false !== strpos( $value, '[' ) ) {
+				return array();
+			}
+			$warnings = array();
+			if ( '0' === trim( $value ) && ! alg_wc_cpg()->core->is_improved_matching() ) {
+				$warnings[] = sprintf(
+					/* translators: %s: Zero */
+					__( 'A single %s is ignored. To make the rule work for guests, add one more line with any user ID.', 'conditional-payment-gateways-for-woocommerce' ),
+					'<code>0</code>'
+				) . ' ' . $this->get_improved_matching_note();
+			}
+			foreach ( array_filter( array_map( 'trim', explode( "\n", $value ) ), 'strlen' ) as $line ) {
+				if ( ! ctype_digit( $line ) ) {
+					$warnings[] = sprintf(
+						/* translators: %s: Line of the setting */
+						__( '%s is not a user ID.', 'conditional-payment-gateways-for-woocommerce' ),
+						'<code>' . esc_html( $line ) . '</code>'
+					);
+				}
+			}
+			return $warnings;
 		}
 
 		/**

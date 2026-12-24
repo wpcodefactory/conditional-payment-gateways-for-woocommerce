@@ -3,7 +3,7 @@
  * Plugin Name: Conditional Payment Gateways for WooCommerce
  * Plugin URI: https://wpfactory.com/item/conditional-payment-gateways-for-woocommerce/
  * Description: Manage payment gateways in WooCommerce. Beautifully.
- * Version: 2.6.2
+ * Version: 2.7.0
  * Author: WPFactory
  * Author URI: https://wpfactory.com
  * Requires at least: 4.7
@@ -49,7 +49,7 @@ if ( 'conditional-payment-gateways-for-woocommerce.php' === basename( __FILE__ )
 /**
  * Plugin version.
  */
-defined( 'ALG_WC_CPG_VERSION' ) || define( 'ALG_WC_CPG_VERSION', '2.6.2' );
+defined( 'ALG_WC_CPG_VERSION' ) || define( 'ALG_WC_CPG_VERSION', '2.7.0' );
 
 /**
  * Plugin file.

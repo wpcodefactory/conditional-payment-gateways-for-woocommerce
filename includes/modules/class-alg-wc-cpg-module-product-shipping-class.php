@@ -2,7 +2,7 @@
 /**
  * Conditional Payment Gateways for WooCommerce - Module - Product Shipping Class
  *
- * @version 2.6.0
+ * @version 2.7.0
  * @since   2.4.0
  *
  * @author WPFactory
@@ -15,6 +15,16 @@ defined( 'ABSPATH' ) || exit;
 if ( ! class_exists( 'Alg_WC_CPG_Module_Product_Shipping_Class' ) ) :
 
 	class Alg_WC_CPG_Module_Product_Shipping_Class extends Alg_WC_CPG_Module {
+
+		/**
+		 * is_cart_condition.
+		 *
+		 * @version 2.7.0
+		 * @since   2.7.0
+		 */
+		function is_cart_condition() {
+			return true;
+		}
 
 		/**
 		 * get_id.
@@ -174,14 +184,12 @@ if ( ! class_exists( 'Alg_WC_CPG_Module_Product_Shipping_Class' ) ) :
 		function get_current_value() {
 			if ( ! isset( $this->current_value ) ) {
 				$this->current_value = array();
-				if ( isset( WC()->cart ) ) {
-					foreach ( WC()->cart->get_cart() as $item ) {
-						if ( ( $product = $item['data'] ) ) {
-							$this->current_value[] = $product->get_shipping_class_id();
-						}
+				foreach ( alg_wc_cpg()->core->get_items() as $item ) {
+					if ( ( $product = $item['data'] ) ) {
+						$this->current_value[] = $product->get_shipping_class_id();
 					}
-					$this->current_value = array_unique( $this->current_value );
 				}
+				$this->current_value = array_unique( $this->current_value );
 			}
 			return $this->current_value;
 		}

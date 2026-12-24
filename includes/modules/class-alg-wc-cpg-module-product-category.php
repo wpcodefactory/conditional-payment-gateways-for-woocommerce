@@ -2,7 +2,7 @@
 /**
  * Conditional Payment Gateways for WooCommerce - Module - Product Category
  *
- * @version 2.6.0
+ * @version 2.7.0
  * @since   2.4.0
  *
  * @author WPFactory
@@ -15,6 +15,16 @@ defined( 'ABSPATH' ) || exit;
 if ( ! class_exists( 'Alg_WC_CPG_Module_Product_Category' ) ) :
 
 	class Alg_WC_CPG_Module_Product_Category extends Alg_WC_CPG_Module {
+
+		/**
+		 * is_cart_condition.
+		 *
+		 * @version 2.7.0
+		 * @since   2.7.0
+		 */
+		function is_cart_condition() {
+			return true;
+		}
 
 		/**
 		 * get_id.
@@ -164,6 +174,34 @@ if ( ! class_exists( 'Alg_WC_CPG_Module_Product_Category' ) ) :
 		}
 
 		/**
+		 * get_extra_settings.
+		 *
+		 * @version 2.7.0
+		 * @since   2.7.0
+		 */
+		function get_extra_settings() {
+			return array(
+				array(
+					'title' => __( 'Settings', 'conditional-payment-gateways-for-woocommerce' ),
+					'type'  => 'title',
+					'id'    => 'alg_wc_cpg_product_cat_extra_options',
+				),
+				array(
+					'title'    => __( 'Subcategories', 'conditional-payment-gateways-for-woocommerce' ),
+					'desc'     => __( 'Enable', 'conditional-payment-gateways-for-woocommerce' ),
+					'desc_tip' => __( 'A rule for a category will also work for products that are only in its subcategories.', 'conditional-payment-gateways-for-woocommerce' ),
+					'id'       => 'alg_wc_cpg_product_cat_include_subcategories',
+					'default'  => 'no',
+					'type'     => 'checkbox',
+				),
+				array(
+					'type' => 'sectionend',
+					'id'   => 'alg_wc_cpg_product_cat_extra_options',
+				),
+			);
+		}
+
+		/**
 		 * get_current_value.
 		 *
 		 * @version 2.4.0
@@ -172,12 +210,15 @@ if ( ! class_exists( 'Alg_WC_CPG_Module_Product_Category' ) ) :
 		function get_current_value() {
 			if ( ! isset( $this->current_value ) ) {
 				$this->current_value = array();
-				if ( isset( WC()->cart ) ) {
-					foreach ( WC()->cart->get_cart() as $item ) {
-						$this->current_value = array_merge( $this->current_value, wc_get_product_term_ids( $item['product_id'], 'product_cat' ) );
-					}
-					$this->current_value = array_unique( $this->current_value );
+				foreach ( alg_wc_cpg()->core->get_items() as $item ) {
+					$this->current_value = array_merge( $this->current_value, wc_get_product_term_ids( $item['product_id'], 'product_cat' ) );
 				}
+				if ( 'yes' === $this->get_option( false, 'include_subcategories', false, 'no' ) ) {
+					foreach ( $this->current_value as $term_id ) {
+						$this->current_value = array_merge( $this->current_value, get_ancestors( $term_id, 'product_cat', 'taxonomy' ) );
+					}
+				}
+				$this->current_value = array_unique( $this->current_value );
 			}
 			return $this->current_value;
 		}

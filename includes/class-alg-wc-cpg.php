@@ -2,7 +2,7 @@
 /**
  * Conditional Payment Gateways for WooCommerce - Main Class
  *
- * @version 2.6.0
+ * @version 2.7.0
  * @since   2.0.0
  *
  * @author WPFactory
@@ -17,7 +17,7 @@ if ( ! class_exists( 'Alg_WC_CPG' ) ) :
 	/**
 	 * Main Alg_WC_CPG class.
 	 *
-	 * @version 2.6.0
+	 * @version 2.7.0
 	 * @since   2.0.0
 	 */
 	final class Alg_WC_CPG {
@@ -41,6 +41,16 @@ if ( ! class_exists( 'Alg_WC_CPG' ) ) :
 		 * @var Alg_WC_CPG_Core
 		 */
 		public $core;
+
+		/**
+		 * Settings page.
+		 *
+		 * @version 2.7.0
+		 * @since   2.7.0
+		 *
+		 * @var Alg_WC_CPG_Settings
+		 */
+		public $settings_page;
 
 		/**
 		 * The single instance of the class.
@@ -125,6 +135,11 @@ if ( ! class_exists( 'Alg_WC_CPG' ) ) :
 				foreach ( $files as $file ) {
 					\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility(
 						'custom_order_tables',
+						$file,
+						true
+					);
+					\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility(
+						'cart_checkout_blocks',
 						$file,
 						true
 					);
@@ -256,7 +271,10 @@ if ( ! class_exists( 'Alg_WC_CPG' ) ) :
 		 * @return array Modified WooCommerce settings.
 		 */
 		public function add_woocommerce_settings_tab( $settings ) {
-			$settings[] = require_once plugin_dir_path( __FILE__ ) . 'settings/class-alg-wc-cpg-settings.php';
+			if ( ! isset( $this->settings_page ) ) {
+				$this->settings_page = require_once plugin_dir_path( __FILE__ ) . 'settings/class-alg-wc-cpg-settings.php';
+			}
+			$settings[] = $this->settings_page;
 			return $settings;
 		}
 
@@ -267,7 +285,32 @@ if ( ! class_exists( 'Alg_WC_CPG' ) ) :
 		 * @since   2.0.0
 		 */
 		public function version_updated() {
+			if ( $this->is_new_install() ) {
+				foreach ( array( 'block_notices', 'order_pay', 'improved_matching' ) as $option ) {
+					add_option( 'alg_wc_cpg_' . $option, 'yes' );
+				}
+			}
 			update_option( 'alg_wc_cpg_version', $this->version );
+		}
+
+		/**
+		 * Is new install, i.e., nothing was ever saved by the plugin.
+		 *
+		 * Stores that already use the plugin keep the way their conditions work.
+		 *
+		 * @version 2.7.0
+		 * @since   2.7.0
+		 *
+		 * @return bool
+		 */
+		public function is_new_install() {
+			global $wpdb;
+			return ! $wpdb->get_var( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+				$wpdb->prepare(
+					"SELECT option_id FROM {$wpdb->options} WHERE option_name LIKE %s LIMIT 1",
+					$wpdb->esc_like( 'alg_wc_cpg_' ) . '%'
+				)
+			);
 		}
 
 		/**

@@ -2,7 +2,7 @@
 /**
  * Conditional Payment Gateways for WooCommerce - Module - Product Taxonomy
  *
- * @version 2.6.0
+ * @version 2.7.0
  * @since   2.4.0
  *
  * @author WPFactory
@@ -15,6 +15,16 @@ defined( 'ABSPATH' ) || exit;
 if ( ! class_exists( 'Alg_WC_CPG_Module_Product_Taxonomy' ) ) :
 
 	class Alg_WC_CPG_Module_Product_Taxonomy extends Alg_WC_CPG_Module {
+
+		/**
+		 * is_cart_condition.
+		 *
+		 * @version 2.7.0
+		 * @since   2.7.0
+		 */
+		function is_cart_condition() {
+			return true;
+		}
 
 		/**
 		 * get_id.
@@ -212,10 +222,9 @@ if ( ! class_exists( 'Alg_WC_CPG_Module_Product_Taxonomy' ) ) :
 			if ( ! isset( $this->current_value ) ) {
 				$this->current_value = array();
 				if (
-				isset( WC()->cart ) &&
 				'' !== ( $taxonomy_slug = $this->get_option( false, 'slug', false, '' ) )
 				) {
-					foreach ( WC()->cart->get_cart() as $item ) {
+					foreach ( alg_wc_cpg()->core->get_items() as $item ) {
 						$this->current_value = array_merge( $this->current_value, wc_get_product_term_ids( $item['product_id'], $taxonomy_slug ) );
 						$this->current_value = array_merge( $this->current_value, wc_get_product_term_ids( $item['variation_id'], $taxonomy_slug ) );
 					}

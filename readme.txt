@@ -2,13 +2,13 @@
 Contributors: wpcodefactory, anbinder, karzin, omardabbas
 Tags: woocommerce, payment gateway, woo commerce
 Requires at least: 4.7
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.6.2
+Stable tag: 2.7.0
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
-Manage payment gateways in WooCommerce. Beautifully.
+Hide or show WooCommerce payment gateways by cart total, product, category, country, user role, date and more.
 
 == Description ==
 
@@ -41,6 +41,7 @@ Plugin includes these **modules** (i.e., "conditions"):
 ### &#8505; More ###
 
 * The plugin is **"High-Performance Order Storage (HPOS)"** compatible.
+* Works with the classic checkout and the Checkout block.
 
 == Installation ==
 
@@ -48,7 +49,48 @@ Plugin includes these **modules** (i.e., "conditions"):
 2. Activate the plugin through the "Plugins" menu in WordPress.
 3. Start by visiting plugin settings at "WPFactory > Conditional Payment Gateways".
 
+== Frequently Asked Questions ==
+
+= Does it work with the Checkout block? =
+
+Yes. Gateways are hidden on both. To show the additional notices on the Checkout block, enable "Notices on block checkout".
+
+= Does it work when a customer pays for an order I created? =
+
+Yes, enable "Pay for order page" in General, so that the conditions check that order.
+
+= Can it hide Apple Pay, Google Pay or PayPal buttons? =
+
+Not always. Those buttons are added by the gateway plugin, outside of the list of payment gateways. Turn them off in that plugin.
+
 == Changelog ==
+
+= 2.7.0 - 24/12/2026 =
+* Fix - Notices - "Error" notice styling no longer prevents customers from placing an order on the classic checkout.
+* Fix - Notices - Notices are no longer shown again on the next page after the order is placed.
+* Fix - Cart Total - Fatal error with values that are not a number fixed.
+* Fix - Customer IP - Fatal error with IPv6 ranges fixed.
+* Fix - Values with several lines are now read correctly on Windows servers with WordPress 7.2.
+* Fix - Shortcodes - Fatal error with text values fixed.
+* Fix - Block checkout - Payment gateways are now updated when several cart changes are sent in one request.
+* Fix - Date/Time - Weekend example corrected.
+* Feature - General - "Message when no gateway is left" option added.
+* Feature - General - "Log hidden gateways" option added.
+* Feature - User Role - "Guest (not logged in)" added.
+* Feature - Pro - "Combined Rules" section added: join conditions with "and" and "or".
+* Feature - Pro - "Fallback gateway" options added.
+* Feature - Pro - "Previous Orders", "Cart Quantity", "Cart Weight", "Coupon", "Product Type" and "Product Stock" conditions added.
+* Dev - Admin settings restyled. All settings are in the same place.
+* Dev - Admin settings - Header with documentation and support links added; sections are now tabs, grouped by customer, cart and product.
+* Dev - General - "Notices on block checkout" option added (disabled by default for existing stores).
+* Dev - General - "Pay for order page" option added (disabled by default for existing stores).
+* Dev - General - "Improved matching" option added (disabled by default for existing stores).
+* Dev - Product Category - "Subcategories" option added (disabled by default).
+* Dev - Admin settings - Warnings added for values that cannot work and for sections that are not enabled.
+* Dev - Cart and Checkout blocks compatibility declared.
+* Dev - WPFactory Cross-Selling - Library updated (to v1.2.4).
+* Dev - WPFactory Key Manager - Library updated (to v1.1.2).
+* Tested up to: 7.2.
 
 = 2.6.2 - 23/11/2026 =
 * WC tested up to: 11.3.
@@ -130,7 +172,7 @@ Plugin includes these **modules** (i.e., "conditions"):
 * WooCommerce added to the "Requires Plugins" (plugin header).
 
 = 2.2.0 - 26/01/2024 =
-* Dev – "High-Performance Order Storage (HPOS)" compatibility.
+* Dev - "High-Performance Order Storage (HPOS)" compatibility.
 * Dev - PHP 8.2 compatibility - "Creation of dynamic property is deprecated" notice fixed.
 * Dev - Admin settings descriptions updated.
 * WC tested up to: 8.5.

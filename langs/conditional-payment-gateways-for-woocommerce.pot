@@ -2,14 +2,14 @@
 # This file is distributed under the GNU General Public License v3.0.
 msgid ""
 msgstr ""
-"Project-Id-Version: Conditional Payment Gateways for WooCommerce 2.6.2\n"
+"Project-Id-Version: Conditional Payment Gateways for WooCommerce 2.7.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/conditional-payment-gateways-for-woocommerce\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-23T12:14:15+00:00\n"
+"POT-Creation-Date: 2026-12-24T12:44:30+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: conditional-payment-gateways-for-woocommerce\n"
@@ -39,99 +39,131 @@ msgstr ""
 msgid "https://wpfactory.com"
 msgstr ""
 
+#: includes/class-alg-wc-cpg-block-notices.php:91
+msgid "Notices about the payment gateways that are not available."
+msgstr ""
+
 #. Translators: %1$s: Module, %2$s: Submodule, %3$s: Key.
-#: includes/class-alg-wc-cpg-core.php:215
+#: includes/class-alg-wc-cpg-core.php:512
 #, php-format
 msgid "[%1$s > %2$s] Disabling: %3$s;"
 msgstr ""
 
-#: includes/class-alg-wc-cpg.php:190
-#: includes/modules/class-alg-wc-cpg-module-product-taxonomy.php:183
-#: includes/modules/class-alg-wc-cpg-module-product-title.php:148
+#. Translators: %1$s: Gateway title, %2$s: Condition title, %3$s: Value from the settings, %4$s: Current value.
+#: includes/class-alg-wc-cpg-core.php:552
+#, php-format
+msgid "%1$s was hidden by \"%2$s\". Set to: %3$s. Now: %4$s."
+msgstr ""
+
+#. Translators: %1$s: Gateway title, %2$s: Condition title.
+#: includes/class-alg-wc-cpg-core.php:560
+#, php-format
+msgid "%1$s was hidden by \"%2$s\"."
+msgstr ""
+
+#: includes/class-alg-wc-cpg.php:205
+#: includes/modules/class-alg-wc-cpg-module-product-category.php:185
+#: includes/modules/class-alg-wc-cpg-module-product-taxonomy.php:193
+#: includes/modules/class-alg-wc-cpg-module-product-title.php:208
 msgid "Settings"
 msgstr ""
 
-#: includes/class-alg-wc-cpg.php:195
+#: includes/class-alg-wc-cpg.php:210
 msgid "Go Pro"
 msgstr ""
 
-#: includes/class-alg-wc-cpg.php:238
+#: includes/class-alg-wc-cpg.php:253
 #: includes/settings/class-alg-wc-cpg-settings-general.php:41
 #: includes/settings/class-alg-wc-cpg-settings.php:33
 msgid "Conditional Payment Gateways"
 msgstr ""
 
-#: includes/class-alg-wc-cpg.php:239
+#: includes/class-alg-wc-cpg.php:254
+#: includes/settings/class-alg-wc-cpg-settings.php:159
 msgid "WooCommerce Conditional Payment Methods"
 msgstr ""
 
-#: includes/modules/class-alg-wc-cpg-module-cart-total.php:46
+#: includes/modules/class-alg-wc-cpg-module-cart-total.php:56
 msgid "Cart Total"
 msgstr ""
 
-#: includes/modules/class-alg-wc-cpg-module-cart-total.php:58
+#: includes/modules/class-alg-wc-cpg-module-cart-total.php:68
 msgid "Hides payment gateways based on min/max cart (i.e., order) amounts."
 msgstr ""
 
-#: includes/modules/class-alg-wc-cpg-module-cart-total.php:72
+#: includes/modules/class-alg-wc-cpg-module-cart-total.php:82
 msgid "Payment gateway will be hidden if cart total is <strong>below</strong> this amount."
 msgstr ""
 
-#: includes/modules/class-alg-wc-cpg-module-cart-total.php:74
+#: includes/modules/class-alg-wc-cpg-module-cart-total.php:84
 msgid "Payment gateway will be hidden if cart total <strong>exceeds</strong> this amount."
 msgstr ""
 
-#: includes/modules/class-alg-wc-cpg-module-cart-total.php:107
+#: includes/modules/class-alg-wc-cpg-module-cart-total.php:117
 #, php-format
 msgid "Minimum amount for \"%gateway_title%\" is %value%. Your cart total is %result%."
 msgstr ""
 
-#: includes/modules/class-alg-wc-cpg-module-cart-total.php:109
+#: includes/modules/class-alg-wc-cpg-module-cart-total.php:119
 #, php-format
 msgid "Maximum amount for \"%gateway_title%\" is %value%. Your cart total is %result%."
 msgstr ""
 
-#: includes/modules/class-alg-wc-cpg-module-cart-total.php:149
+#: includes/modules/class-alg-wc-cpg-module-cart-total.php:159
 msgid "Cart Total Calculation"
 msgstr ""
 
-#: includes/modules/class-alg-wc-cpg-module-cart-total.php:150
+#: includes/modules/class-alg-wc-cpg-module-cart-total.php:160
 msgid "This section sets how cart total should be calculated when comparing it with min/max amounts."
 msgstr ""
 
-#: includes/modules/class-alg-wc-cpg-module-cart-total.php:155
+#: includes/modules/class-alg-wc-cpg-module-cart-total.php:165
 msgid "Cart total"
 msgstr ""
 
 #. translators: %s: shortcode
-#: includes/modules/class-alg-wc-cpg-module-cart-total.php:158
+#: includes/modules/class-alg-wc-cpg-module-cart-total.php:168
 #, php-format
 msgid "You should use %s shortcode here."
 msgstr ""
 
-#: includes/modules/class-alg-wc-cpg-module-cart-total.php:184
+#: includes/modules/class-alg-wc-cpg-module-cart-total.php:194
+#: includes/pro/modules/class-alg-wc-cpg-module-cart-quantity.php:114
+#: includes/pro/modules/class-alg-wc-cpg-module-cart-weight.php:115
 msgid "If set to zero - option is ignored."
 msgstr ""
 
 #. translators: %s: dot symbol
-#: includes/modules/class-alg-wc-cpg-module-cart-total.php:187
+#: includes/modules/class-alg-wc-cpg-module-cart-total.php:197
 #, php-format
 msgid "For decimal values use dot %s symbol."
 msgstr ""
 
 #. translators: %1$s: section title, %2$s: current cart total placeholder, %3$s: current gateway min or max amount placeholder
-#: includes/modules/class-alg-wc-cpg-module-cart-total.php:192
+#: includes/modules/class-alg-wc-cpg-module-cart-total.php:202
 #, php-format
 msgid "In \"%1$s\": %2$s will output current cart total, and %3$s will output current gateway min or max amount."
 msgstr ""
 
-#: includes/modules/class-alg-wc-cpg-module-cart-total.php:193
-#: includes/settings/class-alg-wc-cpg-settings-section.php:209
+#: includes/modules/class-alg-wc-cpg-module-cart-total.php:203
+#: includes/pro/settings/class-alg-wc-cpg-settings-rules-pro.php:320
+#: includes/settings/class-alg-wc-cpg-settings-section.php:265
 msgid "Additional notice"
 msgstr ""
 
+#: includes/modules/class-alg-wc-cpg-module-cart-total.php:297
+msgid "This is not a number, so it is ignored."
+msgstr ""
+
+#. translators: %s: Amount example
+#: includes/modules/class-alg-wc-cpg-module-cart-total.php:305
+#, php-format
+msgid "This amount is not read correctly. Use numbers and a dot only, e.g., %s."
+msgstr ""
+
 #. translators: %1$s: title, %2$s: value, %3$s: current value
-#: includes/modules/class-alg-wc-cpg-module-cart-total.php:232
+#: includes/modules/class-alg-wc-cpg-module-cart-total.php:323
+#: includes/pro/modules/class-alg-wc-cpg-module-min-max.php:67
 #, php-format
 msgid "[%1$s] Value: %2$s; Current: %3$s;"
 msgstr ""
@@ -152,34 +184,36 @@ msgstr ""
 #: includes/modules/class-alg-wc-cpg-module-country.php:77
 #: includes/modules/class-alg-wc-cpg-module-currency.php:79
 #: includes/modules/class-alg-wc-cpg-module-language.php:89
-#: includes/modules/class-alg-wc-cpg-module-product-category.php:101
-#: includes/modules/class-alg-wc-cpg-module-product-shipping-class.php:101
-#: includes/modules/class-alg-wc-cpg-module-product-tag.php:101
-#: includes/modules/class-alg-wc-cpg-module-product-taxonomy.php:102
-#: includes/modules/class-alg-wc-cpg-module-product.php:111
+#: includes/modules/class-alg-wc-cpg-module-product-category.php:111
+#: includes/modules/class-alg-wc-cpg-module-product-shipping-class.php:111
+#: includes/modules/class-alg-wc-cpg-module-product-tag.php:111
+#: includes/modules/class-alg-wc-cpg-module-product-taxonomy.php:112
+#: includes/modules/class-alg-wc-cpg-module-product.php:121
 #: includes/modules/class-alg-wc-cpg-module-user-role.php:101
+#: includes/pro/modules/class-alg-wc-cpg-module-product-stock.php:147
+#: includes/pro/modules/class-alg-wc-cpg-module-product-type.php:147
 msgid "You can use shortcodes when setting the \"Additional notice\" values."
 msgstr ""
 
 #: includes/modules/class-alg-wc-cpg-module-country.php:130
 #: includes/modules/class-alg-wc-cpg-module-currency.php:130
 #: includes/modules/class-alg-wc-cpg-module-language.php:140
-#: includes/modules/class-alg-wc-cpg-module-product-category.php:162
-#: includes/modules/class-alg-wc-cpg-module-product-shipping-class.php:164
-#: includes/modules/class-alg-wc-cpg-module-product-tag.php:164
-#: includes/modules/class-alg-wc-cpg-module-product-taxonomy.php:166
-#: includes/modules/class-alg-wc-cpg-module-user-role.php:153
+#: includes/modules/class-alg-wc-cpg-module-product-category.php:172
+#: includes/modules/class-alg-wc-cpg-module-product-shipping-class.php:174
+#: includes/modules/class-alg-wc-cpg-module-product-tag.php:174
+#: includes/modules/class-alg-wc-cpg-module-product-taxonomy.php:176
+#: includes/modules/class-alg-wc-cpg-module-user-role.php:154
 msgid "Select all"
 msgstr ""
 
 #: includes/modules/class-alg-wc-cpg-module-country.php:131
 #: includes/modules/class-alg-wc-cpg-module-currency.php:131
 #: includes/modules/class-alg-wc-cpg-module-language.php:141
-#: includes/modules/class-alg-wc-cpg-module-product-category.php:163
-#: includes/modules/class-alg-wc-cpg-module-product-shipping-class.php:165
-#: includes/modules/class-alg-wc-cpg-module-product-tag.php:165
-#: includes/modules/class-alg-wc-cpg-module-product-taxonomy.php:167
-#: includes/modules/class-alg-wc-cpg-module-user-role.php:154
+#: includes/modules/class-alg-wc-cpg-module-product-category.php:173
+#: includes/modules/class-alg-wc-cpg-module-product-shipping-class.php:175
+#: includes/modules/class-alg-wc-cpg-module-product-tag.php:175
+#: includes/modules/class-alg-wc-cpg-module-product-taxonomy.php:177
+#: includes/modules/class-alg-wc-cpg-module-user-role.php:155
 msgid "Deselect all"
 msgstr ""
 
@@ -222,30 +256,45 @@ msgstr ""
 
 #. translators: %1$s: Module title, %2$s: Value, %3$s: Current value, %4$s: Result
 #: includes/modules/class-alg-wc-cpg-module-customer-ip.php:56
-#: includes/modules/class-alg-wc-cpg-module-date-time.php:203
-#: includes/modules/class-alg-wc-cpg-module-product-category.php:42
-#: includes/modules/class-alg-wc-cpg-module-product-shipping-class.php:42
-#: includes/modules/class-alg-wc-cpg-module-product-tag.php:42
-#: includes/modules/class-alg-wc-cpg-module-product-taxonomy.php:42
-#: includes/modules/class-alg-wc-cpg-module-product-title.php:68
-#: includes/modules/class-alg-wc-cpg-module-product.php:52
+#: includes/modules/class-alg-wc-cpg-module-date-time.php:309
+#: includes/modules/class-alg-wc-cpg-module-product-category.php:52
+#: includes/modules/class-alg-wc-cpg-module-product-shipping-class.php:52
+#: includes/modules/class-alg-wc-cpg-module-product-tag.php:52
+#: includes/modules/class-alg-wc-cpg-module-product-taxonomy.php:52
+#: includes/modules/class-alg-wc-cpg-module-product-title.php:86
+#: includes/modules/class-alg-wc-cpg-module-product.php:62
 #: includes/modules/class-alg-wc-cpg-module-user-role.php:42
-#: includes/modules/classes/class-alg-wc-cpg-module.php:73
+#: includes/modules/classes/class-alg-wc-cpg-module.php:143
+#: includes/pro/modules/class-alg-wc-cpg-module-coupon.php:106
+#: includes/pro/modules/class-alg-wc-cpg-module-product-stock.php:98
+#: includes/pro/modules/class-alg-wc-cpg-module-product-type.php:98
 #, php-format
 msgid "[%1$s] Value: %2$s; Current: %3$s; Result: %4$s;"
 msgstr ""
 
-#: includes/modules/class-alg-wc-cpg-module-customer-ip.php:116
+#. translators: %s: Line of the setting
+#: includes/modules/class-alg-wc-cpg-module-customer-ip.php:192
+#, php-format
+msgid "%s is not an IP address or a range."
+msgstr ""
+
+#. translators: %s: Line of the setting
+#: includes/modules/class-alg-wc-cpg-module-customer-ip.php:198
+#, php-format
+msgid "%s matches every visitor with an IPv6 address, not only this range."
+msgstr ""
+
+#: includes/modules/class-alg-wc-cpg-module-customer-ip.php:225
 msgid "Hides payment gateways by current customer IP."
 msgstr ""
 
-#: includes/modules/class-alg-wc-cpg-module-customer-ip.php:126
+#: includes/modules/class-alg-wc-cpg-module-customer-ip.php:235
 #, php-format
 msgid "\"%gateway_title%\" is not available for your IP address."
 msgstr ""
 
 #. translators: %s: Example list of IPs
-#: includes/modules/class-alg-wc-cpg-module-customer-ip.php:141
+#: includes/modules/class-alg-wc-cpg-module-customer-ip.php:250
 #, php-format
 msgid "Options must be set as a list of IPs, one IP per line, accepts CIDR ranges, e.g.: %s"
 msgstr ""
@@ -335,8 +384,32 @@ msgstr ""
 msgid "Disable payment gateway for the February: %s"
 msgstr ""
 
+#. translators: %s: Line of the setting
+#: includes/modules/class-alg-wc-cpg-module-date-time.php:220
+#, php-format
+msgid "%s is not a date range, so it is ignored."
+msgstr ""
+
+#. translators: %1$s: Line of the setting, %2$s: Date example
+#: includes/modules/class-alg-wc-cpg-module-date-time.php:223
+#, php-format
+msgid "%1$s is ignored. Write dates without hyphens, e.g., %2$s."
+msgstr ""
+
+#. translators: %s: Line of the setting
+#: includes/modules/class-alg-wc-cpg-module-date-time.php:226
+#, php-format
+msgid "%s starts after it ends, so it does not work. Split it into two lines."
+msgstr ""
+
+#. translators: %s: Line of the setting
+#: includes/modules/class-alg-wc-cpg-module-date-time.php:229
+#, php-format
+msgid "%s works on its first day only. Use one line for each day."
+msgstr ""
+
 #. translators: %1$s: Start date/time, %2$s: End date/time
-#: includes/modules/class-alg-wc-cpg-module-date-time.php:196
+#: includes/modules/class-alg-wc-cpg-module-date-time.php:302
 #, php-format
 msgid "from %1$s to %2$s"
 msgstr ""
@@ -364,119 +437,152 @@ msgstr ""
 msgid "\"%gateway_title%\" is not available for the current language."
 msgstr ""
 
-#: includes/modules/class-alg-wc-cpg-module-product-category.php:70
+#: includes/modules/class-alg-wc-cpg-module-product-category.php:80
 msgid "Product Category"
 msgstr ""
 
-#: includes/modules/class-alg-wc-cpg-module-product-category.php:80
+#: includes/modules/class-alg-wc-cpg-module-product-category.php:90
 msgid "Hides payment gateways by cart product categories."
 msgstr ""
 
-#: includes/modules/class-alg-wc-cpg-module-product-category.php:90
-#: includes/modules/class-alg-wc-cpg-module-product-shipping-class.php:90
-#: includes/modules/class-alg-wc-cpg-module-product-tag.php:90
-#: includes/modules/class-alg-wc-cpg-module-product-taxonomy.php:91
-#: includes/modules/class-alg-wc-cpg-module-product-title.php:120
-#: includes/modules/class-alg-wc-cpg-module-product.php:100
+#: includes/modules/class-alg-wc-cpg-module-product-category.php:100
+#: includes/modules/class-alg-wc-cpg-module-product-shipping-class.php:100
+#: includes/modules/class-alg-wc-cpg-module-product-tag.php:100
+#: includes/modules/class-alg-wc-cpg-module-product-taxonomy.php:101
+#: includes/modules/class-alg-wc-cpg-module-product-title.php:180
+#: includes/modules/class-alg-wc-cpg-module-product.php:110
+#: includes/pro/modules/class-alg-wc-cpg-module-product-stock.php:82
+#: includes/pro/modules/class-alg-wc-cpg-module-product-type.php:82
 #, php-format
 msgid "\"%gateway_title%\" is not available for the cart products."
 msgstr ""
 
-#: includes/modules/class-alg-wc-cpg-module-product-shipping-class.php:70
-msgid "Product Shipping Class"
+#: includes/modules/class-alg-wc-cpg-module-product-category.php:190
+msgid "Subcategories"
+msgstr ""
+
+#: includes/modules/class-alg-wc-cpg-module-product-category.php:191
+#: includes/pro/class-alg-wc-cpg-pro.php:178
+#: includes/settings/class-alg-wc-cpg-settings-general.php:49
+#: includes/settings/class-alg-wc-cpg-settings-general.php:63
+#: includes/settings/class-alg-wc-cpg-settings-general.php:77
+#: includes/settings/class-alg-wc-cpg-settings-general.php:108
+#: includes/settings/class-alg-wc-cpg-settings-general.php:125
+#: includes/settings/class-alg-wc-cpg-settings-section.php:266
+msgid "Enable"
+msgstr ""
+
+#: includes/modules/class-alg-wc-cpg-module-product-category.php:192
+msgid "A rule for a category will also work for products that are only in its subcategories."
 msgstr ""
 
 #: includes/modules/class-alg-wc-cpg-module-product-shipping-class.php:80
+msgid "Product Shipping Class"
+msgstr ""
+
+#: includes/modules/class-alg-wc-cpg-module-product-shipping-class.php:90
 msgid "Hides payment gateways by cart product shipping classes."
 msgstr ""
 
-#: includes/modules/class-alg-wc-cpg-module-product-tag.php:70
+#: includes/modules/class-alg-wc-cpg-module-product-tag.php:80
 msgid "Product Tag"
 msgstr ""
 
-#: includes/modules/class-alg-wc-cpg-module-product-tag.php:80
+#: includes/modules/class-alg-wc-cpg-module-product-tag.php:90
 msgid "Hides payment gateways by cart product tags."
 msgstr ""
 
-#: includes/modules/class-alg-wc-cpg-module-product-taxonomy.php:70
+#: includes/modules/class-alg-wc-cpg-module-product-taxonomy.php:80
 msgid "Product Taxonomy"
 msgstr ""
 
-#: includes/modules/class-alg-wc-cpg-module-product-taxonomy.php:80
+#: includes/modules/class-alg-wc-cpg-module-product-taxonomy.php:90
 msgid "Hides payment gateways by cart product custom taxonomy, e.g., brands."
 msgstr ""
 
-#: includes/modules/class-alg-wc-cpg-module-product-taxonomy.php:81
+#: includes/modules/class-alg-wc-cpg-module-product-taxonomy.php:91
 msgid "Start by setting the \"Taxonomy slug\" option at the bottom of the page."
 msgstr ""
 
-#: includes/modules/class-alg-wc-cpg-module-product-taxonomy.php:188
+#: includes/modules/class-alg-wc-cpg-module-product-taxonomy.php:198
 msgid "Taxonomy slug"
 msgstr ""
 
 #. translators: %s: example taxonomy slug
-#: includes/modules/class-alg-wc-cpg-module-product-taxonomy.php:191
+#: includes/modules/class-alg-wc-cpg-module-product-taxonomy.php:201
 #, php-format
 msgid "E.g., %s."
 msgstr ""
 
-#: includes/modules/class-alg-wc-cpg-module-product-title.php:96
+#: includes/modules/class-alg-wc-cpg-module-product-title.php:127
+msgid "There is an empty line, and it matches every product. Remove it."
+msgstr ""
+
+#. translators: %s: Ampersand symbol
+#: includes/modules/class-alg-wc-cpg-module-product-title.php:132
+#, php-format
+msgid "Titles with the %s symbol may not be found."
+msgstr ""
+
+#: includes/modules/class-alg-wc-cpg-module-product-title.php:156
 msgid "Product Title"
 msgstr ""
 
-#: includes/modules/class-alg-wc-cpg-module-product-title.php:106
+#: includes/modules/class-alg-wc-cpg-module-product-title.php:166
 msgid "Hides payment gateways by cart product titles (or descriptions)."
 msgstr ""
 
 #. translators: %s: Example list of titles
-#: includes/modules/class-alg-wc-cpg-module-product-title.php:133
+#: includes/modules/class-alg-wc-cpg-module-product-title.php:193
 #, php-format
 msgid "Options must be set as a list of titles, one title per line, e.g.: %s"
 msgstr ""
 
-#: includes/modules/class-alg-wc-cpg-module-product-title.php:153
+#: includes/modules/class-alg-wc-cpg-module-product-title.php:213
 msgid "Product data"
 msgstr ""
 
-#: includes/modules/class-alg-wc-cpg-module-product-title.php:159
+#: includes/modules/class-alg-wc-cpg-module-product-title.php:219
 msgid "Product title"
 msgstr ""
 
-#: includes/modules/class-alg-wc-cpg-module-product-title.php:160
+#: includes/modules/class-alg-wc-cpg-module-product-title.php:220
 msgid "Product description"
 msgstr ""
 
-#: includes/modules/class-alg-wc-cpg-module-product-title.php:161
+#: includes/modules/class-alg-wc-cpg-module-product-title.php:221
 msgid "Product short description"
 msgstr ""
 
-#: includes/modules/class-alg-wc-cpg-module-product-title.php:165
+#: includes/modules/class-alg-wc-cpg-module-product-title.php:225
 msgid "Comparison function"
 msgstr ""
 
-#: includes/modules/class-alg-wc-cpg-module-product-title.php:171
+#: includes/modules/class-alg-wc-cpg-module-product-title.php:231
 msgid "Case-sensitive"
 msgstr ""
 
-#: includes/modules/class-alg-wc-cpg-module-product-title.php:172
+#: includes/modules/class-alg-wc-cpg-module-product-title.php:232
 msgid "Case-insensitive"
 msgstr ""
 
-#: includes/modules/class-alg-wc-cpg-module-product.php:80
+#: includes/modules/class-alg-wc-cpg-module-product.php:90
+#: includes/settings/class-alg-wc-cpg-settings.php:220
 msgid "Product"
 msgstr ""
 
-#: includes/modules/class-alg-wc-cpg-module-product.php:90
+#: includes/modules/class-alg-wc-cpg-module-product.php:100
 msgid "Hides payment gateways by cart products."
 msgstr ""
 
 #. translators: %d: Product ID
-#: includes/modules/class-alg-wc-cpg-module-product.php:152
+#: includes/modules/class-alg-wc-cpg-module-product.php:162
 #, php-format
 msgid "Product #%d"
 msgstr ""
 
-#: includes/modules/class-alg-wc-cpg-module-product.php:166
+#: includes/modules/class-alg-wc-cpg-module-product.php:176
+#: includes/pro/settings/class-alg-wc-cpg-settings-rules-pro.php:140
 msgid "Search for a product&hellip;"
 msgstr ""
 
@@ -492,6 +598,10 @@ msgstr ""
 #: includes/modules/class-alg-wc-cpg-module-user.php:68
 #, php-format
 msgid "\"%gateway_title%\" is not available for the current user."
+msgstr ""
+
+#: includes/modules/class-alg-wc-cpg-module-user-role.php:133
+msgid "Guest (not logged in)"
 msgstr ""
 
 #: includes/modules/class-alg-wc-cpg-module-user.php:46
@@ -514,32 +624,407 @@ msgstr ""
 msgid "For guests, i.e., not logged in users, use %s (zero)."
 msgstr ""
 
+#. translators: %s: Zero
+#: includes/modules/class-alg-wc-cpg-module-user.php:119
+#, php-format
+msgid "A single %s is ignored. To make the rule work for guests, add one more line with any user ID."
+msgstr ""
+
+#. translators: %s: Line of the setting
+#: includes/modules/class-alg-wc-cpg-module-user.php:127
+#, php-format
+msgid "%s is not a user ID."
+msgstr ""
+
+#: includes/modules/classes/class-alg-wc-cpg-module.php:112
+msgid "nothing"
+msgstr ""
+
+#. translators: %s: Option title
+#: includes/modules/classes/class-alg-wc-cpg-module.php:124
+#, php-format
+msgid "You can also enable the \"%s\" option in the \"General\" section."
+msgstr ""
+
+#: includes/modules/classes/class-alg-wc-cpg-module.php:125
+#: includes/settings/class-alg-wc-cpg-settings-general.php:124
+msgid "Improved matching"
+msgstr ""
+
 #. translators: %s: Submodule title
-#: includes/modules/classes/class-alg-wc-cpg-module.php:186
+#: includes/modules/classes/class-alg-wc-cpg-module.php:256
 #, php-format
 msgid "Require %s"
 msgstr ""
 
 #. translators: %s: Submodule title
-#: includes/modules/classes/class-alg-wc-cpg-module.php:190
+#: includes/modules/classes/class-alg-wc-cpg-module.php:260
 #, php-format
 msgid "Exclude %s"
 msgstr ""
 
 #. translators: %s: Submodule title
-#: includes/modules/classes/class-alg-wc-cpg-module.php:194
+#: includes/modules/classes/class-alg-wc-cpg-module.php:264
 #, php-format
 msgid "Minimum %s"
 msgstr ""
 
 #. translators: %s: Submodule title
-#: includes/modules/classes/class-alg-wc-cpg-module.php:198
+#: includes/modules/classes/class-alg-wc-cpg-module.php:268
 #, php-format
 msgid "Maximum %s"
 msgstr ""
 
-#: includes/modules/classes/class-alg-wc-cpg-module.php:264
+#: includes/modules/classes/class-alg-wc-cpg-module.php:334
 msgid "You can use shortcodes when setting the values."
+msgstr ""
+
+#: includes/pro/class-alg-wc-cpg-pro.php:157
+#: includes/settings/class-alg-wc-cpg-settings.php:450
+msgid "None"
+msgstr ""
+
+#: includes/pro/class-alg-wc-cpg-pro.php:168
+#: includes/settings/class-alg-wc-cpg-settings.php:426
+msgid "Fallback gateway"
+msgstr ""
+
+#: includes/pro/class-alg-wc-cpg-pro.php:169
+msgid "Shown when your conditions hide all gateways, even if a condition hides this one too. It must be enabled in WooCommerce."
+msgstr ""
+
+#: includes/pro/class-alg-wc-cpg-pro.php:177
+msgid "Fallback gateway only"
+msgstr ""
+
+#: includes/pro/class-alg-wc-cpg-pro.php:179
+msgid "Will hide the fallback gateway while any other gateway is available."
+msgstr ""
+
+#: includes/pro/class-alg-wc-cpg-rules-pro.php:47
+#: includes/pro/class-alg-wc-cpg-rules-pro.php:263
+#: includes/pro/settings/class-alg-wc-cpg-settings-rules-pro.php:60
+#: includes/settings/class-alg-wc-cpg-settings.php:403
+msgid "Combined Rules"
+msgstr ""
+
+#. translators: %d: Rule number
+#: includes/pro/class-alg-wc-cpg-rules-pro.php:95
+#, php-format
+msgid "Rule #%d"
+msgstr ""
+
+#: includes/pro/modules/class-alg-wc-cpg-module-cart-quantity.php:54
+#: includes/settings/class-alg-wc-cpg-settings.php:414
+msgid "Cart Quantity"
+msgstr ""
+
+#: includes/pro/modules/class-alg-wc-cpg-module-cart-quantity.php:64
+msgid "Hides payment gateways by the number of items in the cart."
+msgstr ""
+
+#: includes/pro/modules/class-alg-wc-cpg-module-cart-quantity.php:86
+msgid "Payment gateway will be hidden if there are <strong>fewer</strong> items in the cart."
+msgstr ""
+
+#: includes/pro/modules/class-alg-wc-cpg-module-cart-quantity.php:87
+msgid "Payment gateway will be hidden if there are <strong>more</strong> items in the cart."
+msgstr ""
+
+#: includes/pro/modules/class-alg-wc-cpg-module-cart-quantity.php:100
+#, php-format
+msgid "Minimum number of items for \"%gateway_title%\" is %value%. You have %result% in the cart."
+msgstr ""
+
+#: includes/pro/modules/class-alg-wc-cpg-module-cart-quantity.php:101
+#, php-format
+msgid "Maximum number of items for \"%gateway_title%\" is %value%. You have %result% in the cart."
+msgstr ""
+
+#: includes/pro/modules/class-alg-wc-cpg-module-cart-quantity.php:113
+msgid "All items are counted, e.g., 2 shirts and 1 hat are 3 items."
+msgstr ""
+
+#: includes/pro/modules/class-alg-wc-cpg-module-cart-weight.php:54
+#: includes/settings/class-alg-wc-cpg-settings.php:415
+msgid "Cart Weight"
+msgstr ""
+
+#: includes/pro/modules/class-alg-wc-cpg-module-cart-weight.php:64
+msgid "Hides payment gateways by the total weight of the cart."
+msgstr ""
+
+#: includes/pro/modules/class-alg-wc-cpg-module-cart-weight.php:86
+msgid "Payment gateway will be hidden if the cart weighs <strong>less</strong>."
+msgstr ""
+
+#: includes/pro/modules/class-alg-wc-cpg-module-cart-weight.php:87
+msgid "Payment gateway will be hidden if the cart weighs <strong>more</strong>."
+msgstr ""
+
+#: includes/pro/modules/class-alg-wc-cpg-module-cart-weight.php:100
+#, php-format
+msgid "Minimum weight for \"%gateway_title%\" is %value%. Your cart weighs %result%."
+msgstr ""
+
+#: includes/pro/modules/class-alg-wc-cpg-module-cart-weight.php:101
+#, php-format
+msgid "Maximum weight for \"%gateway_title%\" is %value%. Your cart weighs %result%."
+msgstr ""
+
+#: includes/pro/modules/class-alg-wc-cpg-module-cart-weight.php:113
+msgid "Use the weight unit of your store (\"WooCommerce > Settings > Products\")."
+msgstr ""
+
+#: includes/pro/modules/class-alg-wc-cpg-module-cart-weight.php:114
+msgid "Products without a weight count as zero."
+msgstr ""
+
+#: includes/pro/modules/class-alg-wc-cpg-module-coupon.php:52
+#: includes/settings/class-alg-wc-cpg-settings.php:413
+msgid "Coupon"
+msgstr ""
+
+#: includes/pro/modules/class-alg-wc-cpg-module-coupon.php:62
+msgid "Hides payment gateways by the coupons applied to the cart."
+msgstr ""
+
+#: includes/pro/modules/class-alg-wc-cpg-module-coupon.php:82
+#, php-format
+msgid "\"%gateway_title%\" is not available with the current coupons."
+msgstr ""
+
+#. translators: %s: Example list of coupon codes
+#: includes/pro/modules/class-alg-wc-cpg-module-coupon.php:127
+#, php-format
+msgid "Options must be set as a list of coupon codes, one per line, e.g.: %s"
+msgstr ""
+
+#. translators: %s: Asterisk symbol
+#: includes/pro/modules/class-alg-wc-cpg-module-coupon.php:132
+#, php-format
+msgid "The %s symbol stands for any text. Use it alone for any coupon."
+msgstr ""
+
+#: includes/pro/modules/class-alg-wc-cpg-module-customer-orders.php:64
+#: includes/settings/class-alg-wc-cpg-settings.php:412
+msgid "Previous Orders"
+msgstr ""
+
+#: includes/pro/modules/class-alg-wc-cpg-module-customer-orders.php:74
+msgid "Hides payment gateways by the number of paid orders the customer already has."
+msgstr ""
+
+#: includes/pro/modules/class-alg-wc-cpg-module-customer-orders.php:86
+msgid "Payment gateway will be hidden if the customer has <strong>fewer</strong> paid orders. For example, set 1 to hide it for new customers."
+msgstr ""
+
+#: includes/pro/modules/class-alg-wc-cpg-module-customer-orders.php:87
+msgid "Payment gateway will be hidden if the customer has <strong>more</strong> paid orders. For example, set 0 to show it to new customers only."
+msgstr ""
+
+#: includes/pro/modules/class-alg-wc-cpg-module-customer-orders.php:100
+#, php-format
+msgid "\"%gateway_title%\" is not available for your account yet."
+msgstr ""
+
+#: includes/pro/modules/class-alg-wc-cpg-module-customer-orders.php:101
+#, php-format
+msgid "\"%gateway_title%\" is for new customers only."
+msgstr ""
+
+#: includes/pro/modules/class-alg-wc-cpg-module-customer-orders.php:113
+msgid "Orders with the \"Processing\" and \"Completed\" statuses are counted."
+msgstr ""
+
+#: includes/pro/modules/class-alg-wc-cpg-module-customer-orders.php:114
+msgid "Guests count as new customers, because their previous orders are not known until they log in."
+msgstr ""
+
+#: includes/pro/modules/class-alg-wc-cpg-module-min-max.php:86
+msgid "This is not a number. Use digits and a dot only, for example 2.5."
+msgstr ""
+
+#: includes/pro/modules/class-alg-wc-cpg-module-product-stock.php:52
+#: includes/settings/class-alg-wc-cpg-settings.php:417
+msgid "Product Stock"
+msgstr ""
+
+#: includes/pro/modules/class-alg-wc-cpg-module-product-stock.php:62
+msgid "Hides payment gateways when cart products are in stock or on backorder."
+msgstr ""
+
+#: includes/pro/modules/class-alg-wc-cpg-module-product-stock.php:159
+msgid "In stock"
+msgstr ""
+
+#: includes/pro/modules/class-alg-wc-cpg-module-product-stock.php:160
+msgid "On backorder"
+msgstr ""
+
+#: includes/pro/modules/class-alg-wc-cpg-module-product-type.php:52
+#: includes/settings/class-alg-wc-cpg-settings.php:416
+msgid "Product Type"
+msgstr ""
+
+#: includes/pro/modules/class-alg-wc-cpg-module-product-type.php:62
+msgid "Hides payment gateways by cart product types, e.g., virtual or downloadable products."
+msgstr ""
+
+#: includes/pro/modules/class-alg-wc-cpg-module-product-type.php:159
+msgid "Virtual (not shipped)"
+msgstr ""
+
+#: includes/pro/modules/class-alg-wc-cpg-module-product-type.php:160
+msgid "Physical (shipped)"
+msgstr ""
+
+#: includes/pro/modules/class-alg-wc-cpg-module-product-type.php:161
+msgid "Downloadable"
+msgstr ""
+
+#: includes/pro/settings/class-alg-wc-cpg-settings-rules-pro.php:61
+msgid "Join conditions with \"and\" and \"or\" in one rule. For example, hide \"Cash on delivery\" when the country is Germany and the cart total is at least 200."
+msgstr ""
+
+#: includes/pro/settings/class-alg-wc-cpg-settings-rules-pro.php:62
+msgid "Rules work together with the conditions in the other sections: a gateway is shown only if nothing hides it."
+msgstr ""
+
+#. translators: %s: Condition title, e.g., Country
+#: includes/pro/settings/class-alg-wc-cpg-settings-rules-pro.php:93
+#, php-format
+msgid "%s: is one of"
+msgstr ""
+
+#. translators: %s: Condition title, e.g., Country
+#: includes/pro/settings/class-alg-wc-cpg-settings-rules-pro.php:97
+#, php-format
+msgid "%s: is none of"
+msgstr ""
+
+#. translators: %s: Condition title, e.g., Cart Total
+#: includes/pro/settings/class-alg-wc-cpg-settings-rules-pro.php:101
+#, php-format
+msgid "%s: at least"
+msgstr ""
+
+#. translators: %s: Condition title, e.g., Cart Total
+#: includes/pro/settings/class-alg-wc-cpg-settings-rules-pro.php:105
+#, php-format
+msgid "%s: at most"
+msgstr ""
+
+#: includes/pro/settings/class-alg-wc-cpg-settings-rules-pro.php:153
+msgid "One per line"
+msgstr ""
+
+#: includes/pro/settings/class-alg-wc-cpg-settings-rules-pro.php:161
+msgid "How to write it"
+msgstr ""
+
+#: includes/pro/settings/class-alg-wc-cpg-settings-rules-pro.php:182
+msgid "and"
+msgstr ""
+
+#: includes/pro/settings/class-alg-wc-cpg-settings-rules-pro.php:183
+msgid "Condition"
+msgstr ""
+
+#: includes/pro/settings/class-alg-wc-cpg-settings-rules-pro.php:184
+msgid "Choose a condition"
+msgstr ""
+
+#: includes/pro/settings/class-alg-wc-cpg-settings-rules-pro.php:198
+msgid "Remove condition"
+msgstr ""
+
+#: includes/pro/settings/class-alg-wc-cpg-settings-rules-pro.php:215
+msgid "or"
+msgstr ""
+
+#: includes/pro/settings/class-alg-wc-cpg-settings-rules-pro.php:223
+msgid "And another condition"
+msgstr ""
+
+#. translators: %s: List of payment gateways
+#: includes/pro/settings/class-alg-wc-cpg-settings-rules-pro.php:260
+#, php-format
+msgid "Shows only when met: %s"
+msgstr ""
+
+#. translators: %s: List of payment gateways
+#: includes/pro/settings/class-alg-wc-cpg-settings-rules-pro.php:260
+#, php-format
+msgid "Hides: %s"
+msgstr ""
+
+#: includes/pro/settings/class-alg-wc-cpg-settings-rules-pro.php:267
+msgid "Off"
+msgstr ""
+
+#: includes/pro/settings/class-alg-wc-cpg-settings-rules-pro.php:272
+msgid "This rule does not work yet. Choose at least one gateway and fill in every condition."
+msgstr ""
+
+#: includes/pro/settings/class-alg-wc-cpg-settings-rules-pro.php:276
+#: includes/settings/class-alg-wc-cpg-settings-section.php:218
+msgid "Enable/disable"
+msgstr ""
+
+#: includes/pro/settings/class-alg-wc-cpg-settings-rules-pro.php:278
+msgid "Enable rule"
+msgstr ""
+
+#: includes/pro/settings/class-alg-wc-cpg-settings-rules-pro.php:282
+msgid "Name"
+msgstr ""
+
+#: includes/pro/settings/class-alg-wc-cpg-settings-rules-pro.php:284
+msgid "Only you see it"
+msgstr ""
+
+#: includes/pro/settings/class-alg-wc-cpg-settings-rules-pro.php:288
+msgid "Action"
+msgstr ""
+
+#: includes/pro/settings/class-alg-wc-cpg-settings-rules-pro.php:291
+msgid "Hide the gateways when the conditions are met"
+msgstr ""
+
+#: includes/pro/settings/class-alg-wc-cpg-settings-rules-pro.php:292
+msgid "Show the gateways only when the conditions are met"
+msgstr ""
+
+#: includes/pro/settings/class-alg-wc-cpg-settings-rules-pro.php:297
+msgid "Gateways"
+msgstr ""
+
+#: includes/pro/settings/class-alg-wc-cpg-settings-rules-pro.php:307
+#: includes/settings/class-alg-wc-cpg-settings-general.php:163
+msgid "Conditions"
+msgstr ""
+
+#: includes/pro/settings/class-alg-wc-cpg-settings-rules-pro.php:316
+msgid "Or other conditions"
+msgstr ""
+
+#. translators: %s: Placeholder
+#: includes/pro/settings/class-alg-wc-cpg-settings-rules-pro.php:327
+#, php-format
+msgid "Shown on the checkout page when the rule hides a gateway. Leave empty for no notice. Available placeholder: %s."
+msgstr ""
+
+#: includes/pro/settings/class-alg-wc-cpg-settings-rules-pro.php:335
+msgid "Delete rule"
+msgstr ""
+
+#: includes/pro/settings/class-alg-wc-cpg-settings-rules-pro.php:364
+msgid "Add rule"
+msgstr ""
+
+#: includes/pro/settings/class-alg-wc-cpg-settings-rules-pro.php:378
+msgid "New rule"
 msgstr ""
 
 #: includes/settings/class-alg-wc-cpg-settings-general.php:36
@@ -554,12 +1039,6 @@ msgstr ""
 msgid "Debug"
 msgstr ""
 
-#: includes/settings/class-alg-wc-cpg-settings-general.php:49
-#: includes/settings/class-alg-wc-cpg-settings-general.php:63
-#: includes/settings/class-alg-wc-cpg-settings-section.php:210
-msgid "Enable"
-msgstr ""
-
 #. Translators: %s: Link.
 #: includes/settings/class-alg-wc-cpg-settings-general.php:52
 #, php-format
@@ -567,108 +1046,263 @@ msgid "Will add a log to %s."
 msgstr ""
 
 #: includes/settings/class-alg-wc-cpg-settings-general.php:54
+#: includes/settings/class-alg-wc-cpg-settings-general.php:68
 msgid "WooCommerce > Status > Logs"
 msgstr ""
 
 #: includes/settings/class-alg-wc-cpg-settings-general.php:62
+msgid "Log hidden gateways"
+msgstr ""
+
+#. Translators: %s: Link.
+#: includes/settings/class-alg-wc-cpg-settings-general.php:66
+#, php-format
+msgid "Will add one short line to %s for each hidden gateway, with the condition that hid it."
+msgstr ""
+
+#: includes/settings/class-alg-wc-cpg-settings-general.php:76
 msgid "Leave at least one gateway"
 msgstr ""
 
-#: includes/settings/class-alg-wc-cpg-settings-general.php:64
+#: includes/settings/class-alg-wc-cpg-settings-general.php:78
 msgid "Will ensure that when all payment gateways do not match \"enabled\" criteria, one last remaining gateway will still remain active in any case."
 msgstr ""
 
-#: includes/settings/class-alg-wc-cpg-settings-general.php:70
+#: includes/settings/class-alg-wc-cpg-settings-general.php:84
+msgid "Message when no gateway is left"
+msgstr ""
+
+#: includes/settings/class-alg-wc-cpg-settings-general.php:85
+msgid "Shown on the checkout page when your conditions hide all gateways. Leave empty to use the WooCommerce text."
+msgstr ""
+
+#: includes/settings/class-alg-wc-cpg-settings-general.php:86
+#: includes/settings/class-alg-wc-cpg-settings-section.php:278
+msgid "You can use HTML and/or shortcodes here."
+msgstr ""
+
+#: includes/settings/class-alg-wc-cpg-settings-general.php:91
+msgid "E.g., We cannot take this order online. Please call us."
+msgstr ""
+
+#: includes/settings/class-alg-wc-cpg-settings-general.php:94
 msgid "Notice styling"
 msgstr ""
 
-#: includes/settings/class-alg-wc-cpg-settings-general.php:71
+#: includes/settings/class-alg-wc-cpg-settings-general.php:95
 msgid "Will be used for all additional (optional) notices."
 msgstr ""
 
-#: includes/settings/class-alg-wc-cpg-settings-general.php:77
+#: includes/settings/class-alg-wc-cpg-settings-general.php:101
 msgid "Notice"
 msgstr ""
 
-#: includes/settings/class-alg-wc-cpg-settings-general.php:78
+#: includes/settings/class-alg-wc-cpg-settings-general.php:102
 msgid "Error"
 msgstr ""
 
-#: includes/settings/class-alg-wc-cpg-settings-general.php:79
+#: includes/settings/class-alg-wc-cpg-settings-general.php:103
 msgid "Success"
 msgstr ""
 
-#: includes/settings/class-alg-wc-cpg-settings-general.php:90
+#: includes/settings/class-alg-wc-cpg-settings-general.php:107
+msgid "Notices on block checkout"
+msgstr ""
+
+#: includes/settings/class-alg-wc-cpg-settings-general.php:109
+msgid "Will also show the additional notices on the \"Checkout\" block. If disabled, they are shown on the classic checkout only."
+msgstr ""
+
+#: includes/settings/class-alg-wc-cpg-settings-general.php:115
+msgid "\"Pay for order\" page"
+msgstr ""
+
+#: includes/settings/class-alg-wc-cpg-settings-general.php:116
+msgid "Use order data"
+msgstr ""
+
+#: includes/settings/class-alg-wc-cpg-settings-general.php:117
+msgid "When a customer pays for an existing order, conditions will check the products, total, currency and country of that order. If disabled, they check the cart, which is usually empty then."
+msgstr ""
+
+#: includes/settings/class-alg-wc-cpg-settings-general.php:118
+msgid "Will also skip the product and cart total conditions on the \"My account > Add payment method\" page."
+msgstr ""
+
+#: includes/settings/class-alg-wc-cpg-settings-general.php:126
+msgid "Understands more ways to write the values: amounts like 1.000,50, dates like 2026-12-24, time ranges over midnight or the weekend, IPv6 ranges, a single 0 for guests, titles with the & symbol. Empty lines are ignored."
+msgstr ""
+
+#: includes/settings/class-alg-wc-cpg-settings-general.php:127
+msgid "Please check your conditions after enabling it."
+msgstr ""
+
+#: includes/settings/class-alg-wc-cpg-settings-general.php:140
 msgid "Available Conditions"
 msgstr ""
 
-#: includes/settings/class-alg-wc-cpg-settings-general.php:113
-msgid "Conditions"
-msgstr ""
-
-#: includes/settings/class-alg-wc-cpg-settings-general.php:152
+#: includes/settings/class-alg-wc-cpg-settings-general.php:202
 msgid "General"
 msgstr ""
 
-#: includes/settings/class-alg-wc-cpg-settings-section.php:165
-msgid "Enable/disable"
+#: includes/settings/class-alg-wc-cpg-settings-section.php:180
+msgid "There are values below, but they do not work until you enable this section."
 msgstr ""
 
-#: includes/settings/class-alg-wc-cpg-settings-section.php:166
+#: includes/settings/class-alg-wc-cpg-settings-section.php:219
 msgid "Enable section"
 msgstr ""
 
 #. Translators: %s: Key.
-#: includes/settings/class-alg-wc-cpg-settings-section.php:178
+#: includes/settings/class-alg-wc-cpg-settings-section.php:232
 #, php-format
 msgid "Payment gateway key: %s"
 msgstr ""
 
-#: includes/settings/class-alg-wc-cpg-settings-section.php:211
+#: includes/settings/class-alg-wc-cpg-settings-section.php:267
 msgid "In addition to hiding a gateway, you can also add extra notice on the checkout page."
 msgstr ""
 
 #. Translators: %s: Placeholder list.
-#: includes/settings/class-alg-wc-cpg-settings-section.php:219
+#: includes/settings/class-alg-wc-cpg-settings-section.php:275
 #, php-format
 msgid "Available placeholder(s): %s."
 msgstr ""
 
-#: includes/settings/class-alg-wc-cpg-settings-section.php:222
-msgid "You can use HTML and/or shortcodes here."
-msgstr ""
-
-#: includes/settings/class-alg-wc-cpg-settings-section.php:241
+#: includes/settings/class-alg-wc-cpg-settings-section.php:297
 msgid "Notes"
 msgstr ""
 
-#: includes/settings/class-alg-wc-cpg-settings-section.php:245
+#: includes/settings/class-alg-wc-cpg-settings-section.php:301
 msgid "Notes & Examples"
 msgstr ""
 
 #. Translators: %s: Examples.
-#: includes/settings/class-alg-wc-cpg-settings-section.php:250
+#: includes/settings/class-alg-wc-cpg-settings-section.php:306
 #, php-format
 msgid "Examples: %s"
 msgstr ""
 
-#: includes/settings/class-alg-wc-cpg-settings.php:135
+#. Translators: %s: Version number.
+#: includes/settings/class-alg-wc-cpg-settings.php:163
+#, php-format
+msgid "Version %s"
+msgstr ""
+
+#: includes/settings/class-alg-wc-cpg-settings.php:168
+msgid "Documentation"
+msgstr ""
+
+#: includes/settings/class-alg-wc-cpg-settings.php:169
+msgid "Support"
+msgstr ""
+
+#: includes/settings/class-alg-wc-cpg-settings.php:173
+msgid "Settings sections"
+msgstr ""
+
+#: includes/settings/class-alg-wc-cpg-settings.php:218
+msgid "Customer"
+msgstr ""
+
+#: includes/settings/class-alg-wc-cpg-settings.php:219
+msgid "Cart"
+msgstr ""
+
+#: includes/settings/class-alg-wc-cpg-settings.php:371
+msgid "Join conditions with \"and\" and \"or\" in one rule"
+msgstr ""
+
+#: includes/settings/class-alg-wc-cpg-settings.php:372
+msgid "A fallback gateway when nothing else is left"
+msgstr ""
+
+#: includes/settings/class-alg-wc-cpg-settings.php:373
+msgid "Rules for new and returning customers"
+msgstr ""
+
+#: includes/settings/class-alg-wc-cpg-settings.php:374
+msgid "Rules by coupon"
+msgstr ""
+
+#: includes/settings/class-alg-wc-cpg-settings.php:375
+msgid "Rules by number of items and cart weight"
+msgstr ""
+
+#: includes/settings/class-alg-wc-cpg-settings.php:376
+msgid "Rules for virtual, downloadable and backordered products"
+msgstr ""
+
+#: includes/settings/class-alg-wc-cpg-settings.php:379
+msgid "Do more with Pro"
+msgstr ""
+
+#: includes/settings/class-alg-wc-cpg-settings.php:381
+msgid "Get the Pro version"
+msgstr ""
+
+#: includes/settings/class-alg-wc-cpg-settings.php:404
+msgid "One rule with many conditions. For example, hide \"Cash on delivery\" when the country is Germany and the cart total is at least 200."
+msgstr ""
+
+#: includes/settings/class-alg-wc-cpg-settings.php:409
+msgid "More Conditions"
+msgstr ""
+
+#: includes/settings/class-alg-wc-cpg-settings.php:412
+msgid "New or returning customers."
+msgstr ""
+
+#: includes/settings/class-alg-wc-cpg-settings.php:413
+msgid "One coupon, a group of coupons, or any coupon."
+msgstr ""
+
+#: includes/settings/class-alg-wc-cpg-settings.php:414
+msgid "Minimum and maximum number of items."
+msgstr ""
+
+#: includes/settings/class-alg-wc-cpg-settings.php:415
+msgid "Minimum and maximum weight."
+msgstr ""
+
+#: includes/settings/class-alg-wc-cpg-settings.php:416
+msgid "Virtual, physical, downloadable, and types added by other plugins."
+msgstr ""
+
+#: includes/settings/class-alg-wc-cpg-settings.php:417
+msgid "Products in stock or on backorder."
+msgstr ""
+
+#: includes/settings/class-alg-wc-cpg-settings.php:427
+msgid "Shown when your conditions hide all gateways."
+msgstr ""
+
+#: includes/settings/class-alg-wc-cpg-settings.php:447
+#: includes/settings/class-alg-wc-cpg-settings.php:470
+msgid "Pro"
+msgstr ""
+
+#: includes/settings/class-alg-wc-cpg-settings.php:475
+msgid "Unlock with Pro"
+msgstr ""
+
+#: includes/settings/class-alg-wc-cpg-settings.php:503
 msgid "Reset Settings"
 msgstr ""
 
-#: includes/settings/class-alg-wc-cpg-settings.php:140
+#: includes/settings/class-alg-wc-cpg-settings.php:508
 msgid "Reset section settings"
 msgstr ""
 
-#: includes/settings/class-alg-wc-cpg-settings.php:141
+#: includes/settings/class-alg-wc-cpg-settings.php:509
 msgid "Reset"
 msgstr ""
 
-#: includes/settings/class-alg-wc-cpg-settings.php:142
+#: includes/settings/class-alg-wc-cpg-settings.php:510
 msgid "Check the box and save changes to reset."
 msgstr ""
 
-#: includes/settings/class-alg-wc-cpg-settings.php:172
-#: includes/settings/class-alg-wc-cpg-settings.php:191
+#: includes/settings/class-alg-wc-cpg-settings.php:540
+#: includes/settings/class-alg-wc-cpg-settings.php:559
 msgid "Your settings have been reset."
 msgstr ""

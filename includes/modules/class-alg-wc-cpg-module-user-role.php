@@ -2,7 +2,7 @@
 /**
  * Conditional Payment Gateways for WooCommerce - Module - User Role
  *
- * @version 2.6.0
+ * @version 2.7.0
  * @since   2.3.0
  *
  * @author WPFactory
@@ -125,12 +125,13 @@ if ( ! class_exists( 'Alg_WC_CPG_Module_User_Role' ) ) :
 		/**
 		 * get_settings_field_options.
 		 *
-		 * @version 2.3.0
+		 * @version 2.7.0
 		 * @since   2.3.0
 		 */
 		function get_settings_field_options() {
 			global $wp_roles;
-			return wp_list_pluck( apply_filters( 'editable_roles', $wp_roles->roles ), 'name' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
+			return array( 'alg_wc_cpg_guest' => __( 'Guest (not logged in)', 'conditional-payment-gateways-for-woocommerce' ) ) +
+				wp_list_pluck( apply_filters( 'editable_roles', $wp_roles->roles ), 'name' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
 		}
 
 		/**
@@ -157,14 +158,14 @@ if ( ! class_exists( 'Alg_WC_CPG_Module_User_Role' ) ) :
 		/**
 		 * get_current_value.
 		 *
-		 * @version 2.3.0
+		 * @version 2.7.0
 		 * @since   2.3.0
 		 */
 		function get_current_value() {
 			if ( ! isset( $this->current_value ) ) {
 				if ( function_exists( 'wp_get_current_user' ) ) {
 					$current_user        = wp_get_current_user();
-					$this->current_value = $current_user->roles;
+					$this->current_value = ( $current_user->exists() ? $current_user->roles : array( 'alg_wc_cpg_guest' ) );
 				}
 			}
 			return $this->current_value;

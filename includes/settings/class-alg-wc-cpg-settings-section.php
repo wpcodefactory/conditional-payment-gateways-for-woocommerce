@@ -2,7 +2,7 @@
 /**
  * Conditional Payment Gateways for WooCommerce - Section Settings
  *
- * @version 2.6.0
+ * @version 2.7.0
  * @since   2.0.0
  *
  * @author WPFactory
@@ -17,7 +17,7 @@ if ( ! class_exists( 'Alg_WC_CPG_Settings_Section' ) ) :
 	/**
 	 * Alg_WC_CPG_Settings_Section class.
 	 *
-	 * @version 2.6.0
+	 * @version 2.7.0
 	 * @since   2.0.0
 	 */
 	class Alg_WC_CPG_Settings_Section {
@@ -25,7 +25,7 @@ if ( ! class_exists( 'Alg_WC_CPG_Settings_Section' ) ) :
 		/**
 		 * ID.
 		 *
-		 * @version 2.2.0
+		 * @version 2.7.0
 		 * @since   2.2.0
 		 *
 		 * @var string
@@ -130,6 +130,59 @@ if ( ! class_exists( 'Alg_WC_CPG_Settings_Section' ) ) :
 		}
 
 		/**
+		 * Format warning.
+		 *
+		 * @version 2.7.0
+		 * @since   2.7.0
+		 *
+		 * @param string $warning Warning.
+		 *
+		 * @return string
+		 */
+		public function format_warning( $warning ) {
+			return '<br><span class="alg-wc-cpg-warning"><span class="dashicons dashicons-warning"></span> ' . $warning . '</span>';
+		}
+
+		/**
+		 * Get warnings for the saved value.
+		 *
+		 * @version 2.7.0
+		 * @since   2.7.0
+		 *
+		 * @param string $submodule Submodule.
+		 * @param string $key       Payment gateway key.
+		 *
+		 * @return string
+		 */
+		public function get_warnings( $submodule, $key ) {
+			$values = $this->module->get_option( $submodule, false, false, array() );
+			return (
+				isset( $values[ $key ] ) ?
+				implode( '', array_map( array( $this, 'format_warning' ), $this->module->get_value_warnings( $values[ $key ] ) ) ) :
+				''
+			);
+		}
+
+		/**
+		 * Get warning for the section that has values, but is not enabled.
+		 *
+		 * @version 2.7.0
+		 * @since   2.7.0
+		 *
+		 * @param string $submodule Submodule.
+		 *
+		 * @return string
+		 */
+		public function get_disabled_warning( $submodule ) {
+			return (
+				'yes' !== $this->module->get_option( $submodule, 'enabled', false, 'no' ) &&
+				array_filter( (array) $this->module->get_option( $submodule, false, false, array() ) ) ?
+				$this->format_warning( __( 'There are values below, but they do not work until you enable this section.', 'conditional-payment-gateways-for-woocommerce' ) ) :
+				''
+			);
+		}
+
+		/**
 		 * Get settings.
 		 *
 		 * @version 2.6.0
@@ -163,7 +216,8 @@ if ( ! class_exists( 'Alg_WC_CPG_Settings_Section' ) ) :
 						),
 						array(
 							'title'   => __( 'Enable/disable', 'conditional-payment-gateways-for-woocommerce' ),
-							'desc'    => '<strong>' . __( 'Enable section', 'conditional-payment-gateways-for-woocommerce' ) . '</strong>',
+							'desc'    => '<strong>' . __( 'Enable section', 'conditional-payment-gateways-for-woocommerce' ) . '</strong>' .
+								$this->get_disabled_warning( $submodule ),
 							'type'    => 'checkbox',
 							'id'      => $this->module->get_option_name( $submodule, 'enabled' ),
 							'default' => 'no',
@@ -193,6 +247,8 @@ if ( ! class_exists( 'Alg_WC_CPG_Settings_Section' ) ) :
 						),
 						'desc'     => $this->module->get_settings_field_desc(),
 					);
+					$gateway_settings['desc'] .= $this->get_warnings( $submodule, $key );
+
 					$gateway_settings = apply_filters(
 						'alg_wc_cpg_gateway_settings_' . $this->module->get_id(),
 						$gateway_settings,

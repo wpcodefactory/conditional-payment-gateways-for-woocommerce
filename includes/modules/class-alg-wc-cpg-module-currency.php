@@ -2,7 +2,7 @@
 /**
  * Conditional Payment Gateways for WooCommerce - Module - Currency
  *
- * @version 2.6.0
+ * @version 2.7.0
  * @since   2.1.0
  *
  * @author WPFactory
@@ -19,7 +19,7 @@ if ( ! class_exists( 'Alg_WC_CPG_Module_Currency' ) ) :
 		/**
 		 * get_id.
 		 *
-		 * @version 2.1.0
+		 * @version 2.7.0
 		 * @since   2.1.0
 		 */
 		function get_id() {
@@ -139,7 +139,8 @@ if ( ! class_exists( 'Alg_WC_CPG_Module_Currency' ) ) :
 		 */
 		function get_current_value() {
 			if ( ! isset( $this->current_value ) ) {
-				$this->current_value = get_woocommerce_currency();
+				$order               = alg_wc_cpg()->core->get_pay_order();
+				$this->current_value = ( $order ? $order->get_currency() : get_woocommerce_currency() );
 			}
 			return $this->current_value;
 		}
