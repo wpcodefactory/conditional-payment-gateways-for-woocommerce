@@ -4,7 +4,7 @@ Tags: woocommerce, payment gateway, woo commerce
 Requires at least: 4.7
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.7.0
+Stable tag: 2.7.1
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -64,6 +64,10 @@ Yes, enable "Pay for order page" in General, so that the conditions check that o
 Not always. Those buttons are added by the gateway plugin, outside of the list of payment gateways. Turn them off in that plugin.
 
 == Changelog ==
+
+= 2.7.1 - 27/12/2026 =
+* Fix - Date/Time - "Improved matching" - Time ranges over midnight written without colons (e.g., 2200-0600) now work.
+* Dev - WPFactory Key Manager - Library updated (to v1.1.3).
 
 = 2.7.0 - 24/12/2026 =
 * Fix - Notices - "Error" notice styling no longer prevents customers from placing an order on the classic checkout.

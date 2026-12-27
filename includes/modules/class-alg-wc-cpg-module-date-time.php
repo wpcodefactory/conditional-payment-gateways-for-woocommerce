@@ -2,7 +2,7 @@
 /**
  * Conditional Payment Gateways for WooCommerce - Module - Date Time
  *
- * @version 2.7.0
+ * @version 2.7.1
  * @since   2.0.0
  *
  * @author WPFactory
@@ -179,18 +179,36 @@ if ( ! class_exists( 'Alg_WC_CPG_Module_Date_Time' ) ) :
 		}
 
 		/**
+		 * has_year.
+		 *
+		 * Four digits are not always a year: `2200` is a time (10 PM).
+		 *
+		 * @version 2.7.1
+		 * @since   2.7.1
+		 */
+		function has_year( $range ) {
+			foreach ( $range as $part ) {
+				$date = date_parse( $part );
+				if ( false !== $date['year'] ) {
+					return true;
+				}
+			}
+			return false;
+		}
+
+		/**
 		 * is_in_range.
 		 *
 		 * Also works for ranges that go over midnight, over the end of the week, or over the end of the year.
 		 *
-		 * @version 2.7.0
+		 * @version 2.7.1
 		 * @since   2.7.0
 		 */
 		function is_in_range( $range, $start_time, $end_time, $current_time ) {
 			if ( false === $start_time || false === $end_time ) {
 				return false;
 			}
-			if ( $start_time <= $end_time || preg_match( '/\d{4}/', $range[0] . ' ' . $range[1] ) ) {
+			if ( $start_time <= $end_time || $this->has_year( $range ) ) {
 				return ( $current_time >= $start_time && $current_time <= $end_time );
 			}
 			if ( preg_match( '/^(mon|tue|wed|thu|fri|sat|sun)/i', $range[0] ) ) {
@@ -202,7 +220,7 @@ if ( ! class_exists( 'Alg_WC_CPG_Module_Date_Time' ) ) :
 		/**
 		 * get_value_warnings.
 		 *
-		 * @version 2.7.0
+		 * @version 2.7.1
 		 * @since   2.7.0
 		 */
 		function get_value_warnings( $value ) {
@@ -221,7 +239,7 @@ if ( ! class_exists( 'Alg_WC_CPG_Module_Date_Time' ) ) :
 				} elseif ( ! $is_improved && 2 !== count( explode( '-', $line ) ) ) {
 					/* translators: %1$s: Line of the setting, %2$s: Date example */
 					$warnings[] = sprintf( __( '%1$s is ignored. Write dates without hyphens, e.g., %2$s.', 'conditional-payment-gateways-for-woocommerce' ), $code, '<code>2026/12/24</code>' ) . ' ' . $this->get_improved_matching_note();
-				} elseif ( ! $is_improved && strtotime( $range[0], $monday ) > strtotime( $range[1], $monday ) && ! preg_match( '/\d{4}/', $line ) ) {
+				} elseif ( ! $is_improved && strtotime( $range[0], $monday ) > strtotime( $range[1], $monday ) && ! $this->has_year( $range ) ) {
 					/* translators: %s: Line of the setting */
 					$warnings[] = sprintf( __( '%s starts after it ends, so it does not work. Split it into two lines.', 'conditional-payment-gateways-for-woocommerce' ), $code ) . ' ' . $this->get_improved_matching_note();
 				} elseif ( ! $is_improved && $this->is_weekday_range( $range ) ) {
